@@ -207,12 +207,9 @@ class SyncRepository(
                 )
                 Result.success(Unit)
             } catch (e: Exception) {
-                val reason = e.localizedMessage?.takeIf { it.isNotBlank() }
-                    ?: e::class.simpleName
-                    ?: "Sync failed"
                 _syncStatus.value = _syncStatus.value.copy(
                     state = SyncState.ERROR,
-                    message = "Sync failed: $reason"
+                    message = "Offline"
                 )
                 Result.failure(e)
             }

@@ -63,7 +63,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.iim.productivity.data.SyncState
 import com.iim.productivity.data.SyncStatus
 import com.iim.productivity.data.local.ActivityEntity
 import com.iim.productivity.ui.components.IIMTopBar
@@ -175,16 +174,6 @@ fun TodayScreen(
                             Text("Jump to Today")
                         }
                     }
-                }
-            }
-
-            if (syncStatus.state == SyncState.ERROR) {
-                item {
-                    Text(
-                        text = syncStatus.message,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error
-                    )
                 }
             }
 
